@@ -7,8 +7,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
+set(CMAKE_AUTOMOC ON)
+
 add_executable(tic-tac-toe
     main.cpp
+
+    screens/gamescreen.cpp
+    screens/gamescreen.hpp
 )
 
 target_link_libraries(tic-tac-toe PRIVATE Qt6::Widgets)
