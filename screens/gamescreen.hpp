@@ -9,15 +9,15 @@ class GameScreen : public QWidget
 {
     Q_OBJECT
 
-public:
-    explicit GameScreen(QWidget *parent = nullptr);
+    public:
+        explicit GameScreen(QWidget *parent = nullptr);
 
-private:
-    QLabel *score_label;
-    QPushButton *back_button;
-    QPushButton *reset_button;
+    private:
+        QLabel *score_label;
+        QPushButton *back_button;
+        QPushButton *reset_button;
 
-    QGridLayout *button_grid;
+        QGridLayout *button_grid;
 
-    void setupUI();
+        void setupUI();
 };
