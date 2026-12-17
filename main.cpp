@@ -3,6 +3,7 @@
 #include <QStackedWidget>
 
 #include "screens/gamescreen.hpp"
+#include "game/gamecontroller.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -26,6 +27,8 @@ int main(int argc, char *argv[])
     screen_stack->setCurrentWidget(game_screen);
 
     window.show();
+
+    GameController g;
 
     return app.exec();
 }
