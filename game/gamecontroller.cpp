@@ -10,8 +10,15 @@ short unsigned int GameController::get_square(const int n) {
     return board[n];
 }
 
+bool GameController::make_move(const int n) {
+    if (n != PLAYER_X || n != PLAYER_O) return false;
 
+    if (board[n] != PLAYER_NONE) return false;
 
+    board[n] = n;
+
+    check_winner();
+}
 
 short unsigned int GameController::check_winner() {
     // Check Rows
