@@ -15,8 +15,8 @@ add_executable(tic-tac-toe
     screens/gamescreen.cpp
     screens/gamescreen.hpp
 
-    game/gamecontroller.cpp
-    game/gamecontroller.hpp
+    game/gamemodel.cpp
+    game/gamemodel.hpp
 )
 
 target_link_libraries(tic-tac-toe PRIVATE Qt6::Widgets)

@@ -1,31 +1,31 @@
-#include "gamecontroller.hpp"
+#include "gamemodel.hpp"
 
-GameController::GameController() {
+GameModel::GameModel() {
     for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
     score_x = 0;
     score_o = 1;
     winner = PLAYER_NONE;
 }
 
-short unsigned int GameController::get_square(const int n) {
+short unsigned int GameModel::get_square(const int n) {
     if (n < 0 || n >= 9) return 255;
 
     return board[n];
 }
 
-unsigned int GameController::get_score_x() {
+unsigned int GameModel::get_score_x() {
     return score_x;
 }
 
-unsigned int GameController::get_score_o() {
+unsigned int GameModel::get_score_o() {
     return score_o;
 }
 
-short unsigned int GameController::get_winner() {
+short unsigned int GameModel::get_winner() {
     return winner;
 }
 
-bool GameController::make_move(const int n) {
+bool GameModel::make_move(const int n) {
     if (n != PLAYER_X || n != PLAYER_O) return false;
 
     if (board[n] != PLAYER_NONE) return false;
@@ -35,17 +35,17 @@ bool GameController::make_move(const int n) {
     winner = check_winner();
 }
 
-void GameController::new_game() {
+void GameModel::new_game() {
     for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
     winner = PLAYER_NONE;
 }
 
-void GameController::reset_score() {
+void GameModel::reset_score() {
     score_o = 0;
     score_x = 0;
 }
 
-short unsigned int GameController::check_winner() {
+short unsigned int GameModel::check_winner() {
     // Check Rows
     for (int i = 0; i < 3; i++) {
         if (board[0 + (3*i)] == board[1 + (3*i)] &&

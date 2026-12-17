@@ -3,7 +3,7 @@
 #include <QStackedWidget>
 
 #include "screens/gamescreen.hpp"
-#include "game/gamecontroller.hpp"
+#include "game/gamemodel.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
 
     window.show();
 
-    GameController g;
+    GameModel g;
 
     return app.exec();
 }

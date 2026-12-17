@@ -4,9 +4,9 @@
 #define PLAYER_X    1
 #define PLAYER_O    2
 
-class GameController {
+class GameModel {
     public:
-        GameController();
+        GameModel();
         short unsigned int get_square(const int n);
 
         unsigned int get_score_x();
