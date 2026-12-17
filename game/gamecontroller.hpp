@@ -16,6 +16,8 @@ class GameController {
 
         bool make_move(const int n);
 
+        void new_game();
+
     private:
         unsigned int score_x;
         unsigned int score_o;

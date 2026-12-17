@@ -35,6 +35,11 @@ bool GameController::make_move(const int n) {
     winner = check_winner();
 }
 
+void GameController::new_game() {
+    for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
+    winner = PLAYER_NONE;
+}
+
 short unsigned int GameController::check_winner() {
     // Check Rows
     for (int i = 0; i < 3; i++) {
