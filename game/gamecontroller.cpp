@@ -4,6 +4,7 @@ GameController::GameController() {
     for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
     score_x = 0;
     score_o = 1;
+    winner = PLAYER_NONE;
 }
 
 short unsigned int GameController::get_square(const int n) {
@@ -20,6 +21,10 @@ unsigned int GameController::get_score_o() {
     return score_o;
 }
 
+short unsigned int GameController::get_winner() {
+    return winner;
+}
+
 bool GameController::make_move(const int n) {
     if (n != PLAYER_X || n != PLAYER_O) return false;
 
@@ -27,7 +32,7 @@ bool GameController::make_move(const int n) {
 
     board[n] = n;
 
-    check_winner();
+    winner = check_winner();
 }
 
 short unsigned int GameController::check_winner() {

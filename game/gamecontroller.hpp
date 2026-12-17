@@ -12,11 +12,16 @@ class GameController {
         unsigned int get_score_x();
         unsigned int get_score_o();
 
+        short unsigned int get_winner();
+
         bool make_move(const int n);
 
     private:
         unsigned int score_x;
         unsigned int score_o;
+
+        short unsigned int winner;
+
         short unsigned int board[9];
         short unsigned int check_winner();
 };
