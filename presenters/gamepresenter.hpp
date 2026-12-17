@@ -1,7 +1,8 @@
 #pragma once
 
 #include "../models/gamemodel.hpp"
-#include "../screens/gamescreen.hpp"
+
+class GameScreen; // To fix circular include
 
 class GamePresenter {
 

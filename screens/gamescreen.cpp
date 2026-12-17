@@ -1,7 +1,16 @@
 #include "gamescreen.hpp"
+#include "../presenters/gamepresenter.hpp"
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+
+
+int GameScreen::set_presenter(GamePresenter* presenter) {
+    if (presenter == nullptr) return -1;
+
+    this->presenter = presenter;
+    return 0;
+}
 
 GameScreen::GameScreen(QWidget *parent)
     : QWidget(parent)

@@ -5,12 +5,15 @@
 #include <QPushButton>
 #include <QGridLayout>
 
+class GamePresenter; // To fix circular include
+
 class GameScreen : public QWidget
 {
     Q_OBJECT
 
     public:
         explicit GameScreen(QWidget *parent = nullptr);
+        int set_presenter(GamePresenter* presenter);
 
     private:
         QLabel *score_label;
@@ -18,6 +21,8 @@ class GameScreen : public QWidget
         QPushButton *reset_button;
 
         QGridLayout *button_grid;
+
+        GamePresenter* presenter;
 
         void setupUI();
 };
