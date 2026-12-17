@@ -2,12 +2,22 @@
 
 GameController::GameController() {
     for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
+    score_x = 0;
+    score_o = 1;
 }
 
 short unsigned int GameController::get_square(const int n) {
     if (n < 0 || n >= 9) return 255;
 
     return board[n];
+}
+
+unsigned int GameController::get_score_x() {
+    return score_x;
+}
+
+unsigned int GameController::get_score_o() {
+    return score_o;
 }
 
 bool GameController::make_move(const int n) {
