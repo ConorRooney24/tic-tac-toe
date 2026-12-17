@@ -40,6 +40,11 @@ void GameController::new_game() {
     winner = PLAYER_NONE;
 }
 
+void GameController::reset_score() {
+    score_o = 0;
+    score_x = 0;
+}
+
 short unsigned int GameController::check_winner() {
     // Check Rows
     for (int i = 0; i < 3; i++) {
