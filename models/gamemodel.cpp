@@ -52,6 +52,14 @@ void GameModel::reset_score() {
     score_x = 0;
 }
 
+void GameModel::clear_board() {
+    for (int i = 0; i < 9; i++) {
+        board[i] = PLAYER_NONE;
+    }
+
+    winner = PLAYER_NONE;
+}
+
 short unsigned int GameModel::check_winner() {
 
     short unsigned int new_winner = PLAYER_NONE;
