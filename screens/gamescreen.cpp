@@ -12,7 +12,7 @@ int GameScreen::set_presenter(GamePresenter* presenter) {
     return 0;
 }
 
-void GameScreen::set_label(std::string text) {
+void GameScreen::set_score_label(std::string text) {
     score_label->setText(QString::fromStdString(text));
 }
 
