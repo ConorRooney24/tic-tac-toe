@@ -72,7 +72,7 @@ void GameScreen::setupUI()
             auto *button = new QPushButton();
             button->setFixedSize(80, 80);
             button_grid->addWidget(button, row, col);
-            buttons_list.push_back(button);
+            buttons_list.push_front(button);
         }
     }
 
