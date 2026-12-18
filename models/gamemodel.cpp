@@ -27,7 +27,7 @@ short unsigned int GameModel::get_winner() {
 }
 
 bool GameModel::make_move(const int n) {
-    if (n != PLAYER_X || n != PLAYER_O) return false;
+    if (n != PLAYER_X && n != PLAYER_O) return false;
 
     if (board[n] != PLAYER_NONE) return false;
     if (winner != PLAYER_NONE) return false;
