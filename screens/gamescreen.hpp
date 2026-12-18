@@ -24,6 +24,7 @@ class GameScreen : public QWidget
         QPushButton *reset_button;
 
         QGridLayout *button_grid;
+        QVector<QPushButton*> buttons_list; // list for accessing after creation
 
         GamePresenter* presenter = nullptr;
 
