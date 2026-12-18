@@ -20,6 +20,13 @@ void GamePresenter::reset_score_button() {
 void GamePresenter::grid_button(unsigned short int n) {
     if (n < 0 || n >= 9) return;
 
+    if (model->get_winner() != PLAYER_NONE) {
+        // If somebody has already won, we are in the
+        // state where the win status label is showing.
+
+        GamePresenter::new_game_button();
+    }
+
     model->make_move(n);
 
     switch (model->get_square(n)) {
@@ -35,6 +42,8 @@ void GamePresenter::grid_button(unsigned short int n) {
         default:
             break;
     }
+
+    handle_win(model->check_winner());
 }
 
 
@@ -44,6 +53,25 @@ void GamePresenter::new_game_button() {
     for (int i = 0; i < 9; i++) {
         screen->set_button_text(i, "");
     }
+
+    screen->set_win_status_label_text("");
+    screen->set_new_game_button_text("New Game");
+}
+
+
+void GamePresenter::handle_win(unsigned short int player) {
+    if (player == PLAYER_NONE) return;
+
+    screen->set_new_game_button_text("Play Again");
+    screen->set_win_status_label_text((player == PLAYER_X) ? "X's Win!" : "O's Win!");
+
+    std::string new_score_label = "";
+
+    new_score_label += std::to_string(model->get_score_x());
+    new_score_label += " - ";
+    new_score_label += std::to_string(model->get_score_o());
+
+    screen->set_score_label(new_score_label);
 }
 
 int GamePresenter::set_model(GameModel* model) {

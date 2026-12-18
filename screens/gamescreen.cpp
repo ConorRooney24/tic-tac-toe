@@ -36,6 +36,14 @@ void GameScreen::set_button_text(unsigned short int n, std::string text) {
     buttons_list[n]->setText(QString::fromStdString(text));
 }
 
+void GameScreen::set_win_status_label_text(std::string text) {
+    win_status_label->setText(QString::fromStdString(text));
+}
+
+void GameScreen::set_new_game_button_text(std::string text) {
+    new_game_button->setText(QString::fromStdString(text));
+}
+
 GameScreen::GameScreen(QWidget *parent)
     : QWidget(parent)
 {

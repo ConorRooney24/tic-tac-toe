@@ -19,6 +19,9 @@ class GameScreen : public QWidget
         void set_score_label(std::string text);
         void set_button_text(unsigned short int n, std::string text);
 
+        void set_win_status_label_text(std::string text);
+        void set_new_game_button_text(std::string text);
+
     private:
         QLabel *score_label;
         QPushButton *back_button;

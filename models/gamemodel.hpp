@@ -24,6 +24,8 @@ class GameModel {
                             // the last move will be made by the winner, so it automatically
                             // flips to the loser for the first turn of the next game.
 
+        short unsigned int check_winner();
+
     private:
         unsigned int score_x;
         unsigned int score_o;
@@ -32,5 +34,4 @@ class GameModel {
         short unsigned int current_player;
 
         short unsigned int board[9];
-        short unsigned int check_winner();
 };
