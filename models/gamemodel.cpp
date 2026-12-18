@@ -4,7 +4,7 @@
 GameModel::GameModel() {
     for (int i = 0; i < 9; i++) board[i] = PLAYER_NONE;
     score_x = 0;
-    score_o = 1;
+    score_o = 0;
     winner = PLAYER_NONE;
     current_player = PLAYER_O;
 }
@@ -38,6 +38,8 @@ bool GameModel::make_move(const int n) {
     current_player = (current_player == PLAYER_X) ? PLAYER_O : PLAYER_X;
 
     winner = check_winner();
+    if (winner == PLAYER_X) score_x++;
+    if (winner == PLAYER_O) score_o++;
 
     return true;
 }
