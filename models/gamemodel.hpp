@@ -24,6 +24,7 @@ class GameModel {
         unsigned int score_o;
 
         short unsigned int winner;
+        short unsigned int current_player;
 
         short unsigned int board[9];
         short unsigned int check_winner();

@@ -5,6 +5,7 @@ GameModel::GameModel() {
     score_x = 0;
     score_o = 1;
     winner = PLAYER_NONE;
+    current_player = PLAYER_O;
 }
 
 short unsigned int GameModel::get_square(const int n) {
@@ -31,7 +32,7 @@ bool GameModel::make_move(const int n) {
     if (board[n] != PLAYER_NONE) return false;
     if (winner != PLAYER_NONE) return false;
 
-    board[n] = n;
+    board[n] = current_player;
 
     winner = check_winner();
 
