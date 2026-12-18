@@ -43,7 +43,7 @@ void GamePresenter::grid_button(unsigned short int n) {
             break;
     }
 
-    handle_win(model->check_winner());
+    handle_win(model->get_winner());
 }
 
 
