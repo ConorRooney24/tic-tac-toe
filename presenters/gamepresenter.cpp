@@ -37,6 +37,15 @@ void GamePresenter::grid_button(unsigned short int n) {
     }
 }
 
+
+void GamePresenter::new_game_button() {
+    model->clear_board();
+
+    for (int i = 0; i < 9; i++) {
+        screen->set_button_text(i, "");
+    }
+}
+
 int GamePresenter::set_model(GameModel* model) {
     if (model == nullptr) return -1;
 

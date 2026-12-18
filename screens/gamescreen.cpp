@@ -20,6 +20,8 @@ int GameScreen::set_presenter(GamePresenter* presenter) {
             });
     }
 
+    connect(new_game_button, &QPushButton::clicked, this->presenter, &GamePresenter::new_game_button);
+
     return 0;
 }
 
@@ -77,4 +79,14 @@ void GameScreen::setupUI()
     }
 
     layout->addLayout(button_grid);
+
+    auto *bottom_bar = new QVBoxLayout();
+
+    win_status_label = new QLabel ("");
+    new_game_button = new QPushButton("Restart Game");
+
+    bottom_bar->addWidget(win_status_label);
+    bottom_bar->addWidget(new_game_button);
+
+    layout->addLayout(bottom_bar);
 }
