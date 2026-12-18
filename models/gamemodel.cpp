@@ -63,31 +63,29 @@ void GameModel::clear_board() {
 }
 
 short unsigned int GameModel::check_winner() {
-
-    short unsigned int new_winner = PLAYER_NONE;
-
-    // Check Rows
+    // check rows
     for (int i = 0; i < 3; i++) {
-        if (board[0 + (3*i)] == board[1 + (3*i)] &&
-            board[1 + (3*i)] == board[2 + (3*i)])
-
-            new_winner = board[0 + (3*i)];
+        const int first = 3 * i;
+        if (board[first] != PLAYER_NONE &&
+            board[first] == board[first + 1] &&
+            board[first + 1] == board[first + 2])
+            return board[first];
     }
 
-    // Chech Columns
+    // check columns
     for (int i = 0; i < 3; i++) {
-        if (board[0 + i] == board[3 + i] &&
-            board[3 + i] == board[6 + i])
-
-            new_winner = board[0+i];
+        if (board[i] != PLAYER_NONE &&
+            board[i] == board[i + 3] &&
+            board[i + 3] == board[i + 6])
+            return board[i];
     }
 
-    // Check Diagonals
-    if (board[0] == board[4] && board[4] == board[8]) new_winner = board[0];
-    if (board[2] == board[4] && board[4] == board[6]) new_winner = board[2];
+    // check diagonals
+    if (board[0] != PLAYER_NONE && board[0] == board[4] && board[4] == board[8]) return board[0];
+    if (board[2] != PLAYER_NONE && board[2] == board[4] && board[4] == board[6]) return board[2];
 
-    if (new_winner == PLAYER_X) qDebug() << "Winner: X\n";
-    if (new_winner == PLAYER_O) qDebug() << "Winner: O\n";
+    // If at least one square is empty then it isnt a draw yet
+    for (int i = 0; i < 9; i++) if (board[i] == PLAYER_NONE) return PLAYER_NONE;
 
-    return new_winner;
+    return PLAYER_DRAW;
 };

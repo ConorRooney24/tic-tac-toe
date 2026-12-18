@@ -3,6 +3,7 @@
 #define PLAYER_NONE 0
 #define PLAYER_X    1
 #define PLAYER_O    2
+#define PLAYER_DRAW 3
 
 class GameModel {
     public:

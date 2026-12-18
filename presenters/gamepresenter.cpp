@@ -64,6 +64,7 @@ void GamePresenter::handle_win(unsigned short int player) {
 
     screen->set_new_game_button_text("Play Again");
     screen->set_win_status_label_text((player == PLAYER_X) ? "X's Win!" : "O's Win!");
+    if (player == PLAYER_DRAW) screen->set_win_status_label_text("It's a Draw!");
 
     std::string new_score_label = "";
 
