@@ -27,6 +27,9 @@ class GameScreen : public QWidget
         QGridLayout *button_grid;
         QVector<QPushButton*> buttons_list; // list for accessing after creation
 
+        QLabel *win_status_label; // shows winner or draw
+        QPushButton *new_game_button; // clears board for new game
+
         GamePresenter* presenter = nullptr;
 
         void setupUI();

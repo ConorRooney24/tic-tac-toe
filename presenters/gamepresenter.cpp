@@ -11,7 +11,7 @@ GamePresenter::GamePresenter(GameModel* model, GameScreen* screen) {
     this->screen = screen;
 }
 
-void GamePresenter::reset_button() {
+void GamePresenter::reset_score_button() {
     model->reset_score();
 
     screen->set_score_label("0 - 0");

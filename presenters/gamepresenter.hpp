@@ -13,7 +13,7 @@ class GamePresenter : public QObject {
         GamePresenter();
         GamePresenter(GameModel* model, GameScreen* screen);
 
-        void reset_button();
+        void reset_score_button();
         void grid_button(unsigned short int n);
 
         int set_model(GameModel* model);
