@@ -17,6 +17,26 @@ void GamePresenter::reset_button() {
     screen->set_score_label("0 - 0");
 }
 
+void GamePresenter::grid_button(unsigned short int n) {
+    if (n < 0 || n >= 9) return;
+
+    model->make_move(n);
+
+    switch (model->get_square(n)) {
+        case PLAYER_NONE:
+            // this should never happen
+            break;
+        case PLAYER_X:
+            screen->set_button_text(n, "X");
+            break;
+        case PLAYER_O:
+            screen->set_button_text(n, "O");
+            break;
+        default:
+            break;
+    }
+}
+
 int GamePresenter::set_model(GameModel* model) {
     if (model == nullptr) return -1;
 
