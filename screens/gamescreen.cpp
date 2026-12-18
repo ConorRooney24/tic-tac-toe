@@ -9,6 +9,9 @@ int GameScreen::set_presenter(GamePresenter* presenter) {
     if (presenter == nullptr) return -1;
 
     this->presenter = presenter;
+
+    connect(reset_button, &QPushButton::clicked, this->presenter, &GamePresenter::reset_button);
+
     return 0;
 }
 

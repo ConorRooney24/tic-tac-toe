@@ -25,7 +25,7 @@ class GameScreen : public QWidget
 
         QGridLayout *button_grid;
 
-        GamePresenter* presenter;
+        GamePresenter* presenter = nullptr;
 
         void setupUI();
 };

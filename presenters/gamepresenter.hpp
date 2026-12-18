@@ -1,10 +1,13 @@
 #pragma once
 
+#include <QObject>
+
 #include "../models/gamemodel.hpp"
 
 class GameScreen; // To fix circular include
 
-class GamePresenter {
+class GamePresenter : public QObject {
+    Q_OBJECT
 
     public:
         GamePresenter();
