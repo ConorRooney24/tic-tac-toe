@@ -1,5 +1,4 @@
 #include "gamemodel.hpp"
-#include <iostream>
 #include <QDebug>
 
 GameModel::GameModel() {

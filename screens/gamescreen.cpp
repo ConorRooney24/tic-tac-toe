@@ -12,6 +12,14 @@ int GameScreen::set_presenter(GamePresenter* presenter) {
 
     connect(reset_button, &QPushButton::clicked, this->presenter, &GamePresenter::reset_button);
 
+    // Connect grid buttons
+    for (int i = 0; i < 9; i++) {
+        connect(buttons_list[i], &QPushButton::clicked, this->presenter,
+            [this, i]() {
+                this->presenter->grid_button(i);
+            });
+    }
+
     return 0;
 }
 
