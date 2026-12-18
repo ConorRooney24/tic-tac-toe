@@ -23,6 +23,10 @@ unsigned int GameModel::get_score_o() {
     return score_o;
 }
 
+unsigned int GameModel::get_score_draw() {
+    return score_draw;
+}
+
 short unsigned int GameModel::get_winner() {
     return winner;
 }
@@ -40,6 +44,7 @@ bool GameModel::make_move(const int n) {
     winner = check_winner();
     if (winner == PLAYER_X) score_x++;
     if (winner == PLAYER_O) score_o++;
+    if (winner == PLAYER_DRAW) score_o++;
 
     return true;
 }

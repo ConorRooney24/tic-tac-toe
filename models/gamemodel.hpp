@@ -12,6 +12,7 @@ class GameModel {
 
         unsigned int get_score_x();
         unsigned int get_score_o();
+        unsigned int get_score_draw();
 
         short unsigned int get_winner();
 
@@ -30,6 +31,7 @@ class GameModel {
     private:
         unsigned int score_x;
         unsigned int score_o;
+        unsigned int score_draw;
 
         short unsigned int winner;
         short unsigned int current_player;
