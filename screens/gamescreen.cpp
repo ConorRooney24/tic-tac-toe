@@ -60,11 +60,9 @@ void GameScreen::setupUI()
     // Top bar
     auto *top_bar = new QHBoxLayout();
 
-    back_button = new QPushButton("<");
     score_label = new QLabel("0 - 0");
     reset_button = new QPushButton("Reset");
 
-    top_bar->addWidget(back_button);
     top_bar->addWidget(score_label);
     top_bar->addWidget(reset_button);
 

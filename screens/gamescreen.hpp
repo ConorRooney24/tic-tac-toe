@@ -24,7 +24,6 @@ class GameScreen : public QWidget
 
     private:
         QLabel *score_label;
-        QPushButton *back_button;
         QPushButton *reset_button; // todo, rename to reset score
 
         QGridLayout *button_grid;
