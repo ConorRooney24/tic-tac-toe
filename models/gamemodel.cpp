@@ -44,7 +44,7 @@ bool GameModel::make_move(const int n) {
     winner = check_winner();
     if (winner == PLAYER_X) score_x++;
     if (winner == PLAYER_O) score_o++;
-    if (winner == PLAYER_DRAW) score_o++;
+    if (winner == PLAYER_DRAW) score_draw++;
 
     return true;
 }
