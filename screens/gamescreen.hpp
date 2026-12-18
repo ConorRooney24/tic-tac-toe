@@ -4,6 +4,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QGridLayout>
+#include <string>
 
 class GamePresenter; // To fix circular include
 
@@ -14,6 +15,8 @@ class GameScreen : public QWidget
     public:
         explicit GameScreen(QWidget *parent = nullptr);
         int set_presenter(GamePresenter* presenter);
+
+        void set_label(std::string text);
 
     private:
         QLabel *score_label;
