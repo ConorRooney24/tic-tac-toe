@@ -19,6 +19,13 @@ void GameScreen::set_score_label(std::string text) {
     score_label->setText(QString::fromStdString(text));
 }
 
+
+void GameScreen::set_button_text(unsigned short int n, std::string text) {
+    if (n < 0 || n >= 9) return;
+
+    buttons_list[n]->setText(QString::fromStdString(text));
+}
+
 GameScreen::GameScreen(QWidget *parent)
     : QWidget(parent)
 {

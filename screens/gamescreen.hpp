@@ -17,6 +17,7 @@ class GameScreen : public QWidget
         int set_presenter(GamePresenter* presenter);
 
         void set_score_label(std::string text);
+        void set_button_text(unsigned short int n, std::string text);
 
     private:
         QLabel *score_label;
