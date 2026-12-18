@@ -33,6 +33,8 @@ bool GameModel::make_move(const int n) {
     board[n] = n;
 
     winner = check_winner();
+
+    return true;
 }
 
 void GameModel::new_game() {
