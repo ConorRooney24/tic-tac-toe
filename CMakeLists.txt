@@ -12,11 +12,14 @@ set(CMAKE_AUTOMOC ON)
 add_executable(tic-tac-toe
     main.cpp
 
+    models/gamemodel.cpp
+    models/gamemodel.hpp
+
+    presenters/gamepresenter.cpp
+    presenters/gamepresenter.hpp
+
     screens/gamescreen.cpp
     screens/gamescreen.hpp
-
-    game/gamemodel.cpp
-    game/gamemodel.hpp
 )
 
 target_link_libraries(tic-tac-toe PRIVATE Qt6::Widgets)

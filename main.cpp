@@ -2,8 +2,9 @@
 #include <QWidget>
 #include <QStackedWidget>
 
+#include "presenters/gamepresenter.hpp"
 #include "screens/gamescreen.hpp"
-#include "game/gamemodel.hpp"
+#include "models/gamemodel.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -26,9 +27,15 @@ int main(int argc, char *argv[])
     // Show game screen
     screen_stack->setCurrentWidget(game_screen);
 
-    window.show();
+    GameModel model;
+    GamePresenter presenter;
 
-    GameModel g;
+    presenter.set_model(&model);
+    presenter.set_screen(game_screen);
+
+    game_screen->set_presenter(&presenter);
+
+    window.show();
 
     return app.exec();
 }
