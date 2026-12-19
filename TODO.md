@@ -1,0 +1,4 @@
+- add an icon for the reset score button
+- add a settings menu with volume slider
+- add main menu
+- add vs computer mode with various algs
