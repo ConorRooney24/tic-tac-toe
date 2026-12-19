@@ -16,14 +16,20 @@ class GameScreen : public QWidget
         explicit GameScreen(QWidget *parent = nullptr);
         int set_presenter(GamePresenter* presenter);
 
-        void set_score_label(std::string text);
+        void set_x_score_label(std::string text);
+        void set_o_score_label(std::string text);
+        void set_draw_score_label(std::string text);
+
         void set_button_text(unsigned short int n, std::string text);
 
         void set_win_status_label_text(std::string text);
         void set_new_game_button_text(std::string text);
 
     private:
-        QLabel *score_label;
+        QLabel *x_score_label;
+        QLabel *o_score_label;
+        QLabel *draw_score_label;
+
         QPushButton *reset_button; // todo, rename to reset score
 
         QGridLayout *button_grid;

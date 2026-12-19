@@ -25,10 +25,17 @@ int GameScreen::set_presenter(GamePresenter* presenter) {
     return 0;
 }
 
-void GameScreen::set_score_label(std::string text) {
-    score_label->setText(QString::fromStdString(text));
+void GameScreen::set_x_score_label(std::string text) {
+    x_score_label->setText(QString::fromStdString(text));
 }
 
+void GameScreen::set_o_score_label(std::string text) {
+    o_score_label->setText(QString::fromStdString(text));
+}
+
+void GameScreen::set_draw_score_label(std::string text) {
+    draw_score_label->setText(QString::fromStdString(text));
+}
 
 void GameScreen::set_button_text(unsigned short int n, std::string text) {
     if (n < 0 || n >= 9) return;
@@ -55,20 +62,34 @@ void GameScreen::setupUI()
     // Main layout
     auto *layout = new QVBoxLayout(this);
 
-
-
     // Top bar
     auto *top_bar = new QHBoxLayout();
 
-    score_label = new QLabel("0 - 0");
+    QGridLayout* score_grid = new QGridLayout();
+
+    QLabel* x_score_title_label = new QLabel("X");
+    QLabel* o_score_title_label = new QLabel("O");
+    QLabel* draw_score_title_label = new QLabel("Draw");
+
+    x_score_label = new QLabel("0");
+    o_score_label = new QLabel("0");
+    draw_score_label = new QLabel("0");
+
+    score_grid->addWidget(x_score_title_label, 0, 0);
+    score_grid->addWidget(draw_score_title_label, 0, 1);
+    score_grid->addWidget(o_score_title_label, 0, 2);
+
+    score_grid->addWidget(x_score_label, 1, 0);
+    score_grid->addWidget(draw_score_label, 1, 1);
+    score_grid->addWidget(o_score_label, 1, 2);
+
+    top_bar->addLayout(score_grid);
+
     reset_button = new QPushButton("Reset");
 
-    top_bar->addWidget(score_label);
     top_bar->addWidget(reset_button);
 
     layout->addLayout(top_bar);
-
-
 
     // Button Grid
     button_grid = new QGridLayout();

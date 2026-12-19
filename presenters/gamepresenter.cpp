@@ -14,7 +14,9 @@ GamePresenter::GamePresenter(GameModel* model, GameScreen* screen) {
 void GamePresenter::reset_score_button() {
     model->reset_score();
 
-    screen->set_score_label("0 - 0");
+    screen->set_x_score_label("0");
+    screen->set_draw_score_label("0");
+    screen->set_o_score_label("0");
 }
 
 void GamePresenter::grid_button(unsigned short int n) {
@@ -66,13 +68,9 @@ void GamePresenter::handle_win(unsigned short int player) {
     screen->set_win_status_label_text((player == PLAYER_X) ? "X's Win!" : "O's Win!");
     if (player == PLAYER_DRAW) screen->set_win_status_label_text("It's a Draw!");
 
-    std::string new_score_label = "";
-
-    new_score_label += std::to_string(model->get_score_x());
-    new_score_label += " - ";
-    new_score_label += std::to_string(model->get_score_o());
-
-    screen->set_score_label(new_score_label);
+    screen->set_x_score_label(std::to_string(model->get_score_x()));
+    screen->set_draw_score_label(std::to_string(model->get_score_draw()));
+    screen->set_o_score_label(std::to_string(model->get_score_o()));
 }
 
 int GamePresenter::set_model(GameModel* model) {
