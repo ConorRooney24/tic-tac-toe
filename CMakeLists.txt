@@ -20,6 +20,9 @@ set(CMAKE_AUTOMOC ON)
 add_executable(tic-tac-toe
     main.cpp
 
+    components/squarebutton.cpp
+    components/squarebutton.hpp
+
     models/gamemodel.cpp
     models/gamemodel.hpp
 

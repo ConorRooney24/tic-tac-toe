@@ -1,5 +1,6 @@
 #include "gamescreen.hpp"
 #include "../presenters/gamepresenter.hpp"
+#include "../components/squarebutton.hpp"
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -43,6 +44,11 @@ void GameScreen::set_button_text(unsigned short int n, std::string text) {
     buttons_list[n]->setText(QString::fromStdString(text));
 }
 
+
+void GameScreen::set_button_stylesheet(unsigned short int n, std::string stylesheet) {
+    buttons_list[n]->setStyleSheet(QString::fromStdString(stylesheet));
+}
+
 void GameScreen::set_win_status_label_text(std::string text) {
     win_status_label->setText(QString::fromStdString(text));
 }
@@ -71,23 +77,50 @@ void GameScreen::setupUI()
 
         // Score Grid
         score_grid = new QGridLayout();
+            QString* score_title_label_stylesheet = new QString(
+                "font-family: Arial;"
+                "font-size: 10px;"
+            );
+
             x_score_title_label = new QLabel("X");
             x_score_title_label->setAlignment(Qt::AlignCenter);
+            x_score_title_label->setStyleSheet(*score_title_label_stylesheet);
 
             o_score_title_label = new QLabel("O");
             o_score_title_label->setAlignment(Qt::AlignCenter);
+            o_score_title_label->setStyleSheet(*score_title_label_stylesheet);
 
-            draw_score_title_label = new QLabel("Draw");
+            draw_score_title_label = new QLabel("-");
             draw_score_title_label->setAlignment(Qt::AlignCenter);
+            draw_score_title_label->setStyleSheet(*score_title_label_stylesheet);
+
 
             x_score_label = new QLabel("0");
             x_score_label->setAlignment(Qt::AlignCenter);
+            x_score_label->setStyleSheet(
+                "font-family: Arial;"
+                "color: #E05252;"
+                "font-size: 28px;"
+                "font-weight: bold;"
+            );
 
             o_score_label = new QLabel("0");
             o_score_label->setAlignment(Qt::AlignCenter);
+            o_score_label->setStyleSheet(
+                "font-family: Arial;"
+                "color: #4A90E2;"
+                "font-size: 28px;"
+                "font-weight: bold;"
+            );
 
             draw_score_label = new QLabel("0");
             draw_score_label->setAlignment(Qt::AlignCenter);
+            draw_score_label->setStyleSheet(
+                "font-family: Arial;"
+                "color: #8A9099;"
+                "font-size: 28px;"
+                "font-weight: bold;"
+            );
 
             score_grid->addWidget(x_score_title_label, 0, 0);
             score_grid->addWidget(draw_score_title_label, 0, 1);
@@ -109,7 +142,7 @@ void GameScreen::setupUI()
 
 
     main_layout->addLayout(top_bar);
-
+    main_layout->addStretch(1);
     // Button Grid
     button_grid = new QGridLayout();
 
@@ -117,21 +150,23 @@ void GameScreen::setupUI()
     {
         for (int col = 0; col < 3; col++)
         {
-            auto *button = new QPushButton();
-            button->setFixedSize(80, 80);
+            auto *button = new SquareButton();
+            button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
             button_grid->addWidget(button, row, col);
+            button_grid->setColumnStretch(col, 1);
             buttons_list.push_front(button);
         }
     }
 
     main_layout->addLayout(button_grid);
+    main_layout->addStretch(1);
 
     bottom_bar = new QVBoxLayout();
 
         win_status_label = new QLabel ("");
         new_game_button = new QPushButton("Restart Game");
 
-        bottom_bar->addWidget(win_status_label);
+        bottom_bar->addWidget(win_status_label, 0, Qt::AlignHCenter);
         bottom_bar->addWidget(new_game_button);
 
     main_layout->addLayout(bottom_bar);

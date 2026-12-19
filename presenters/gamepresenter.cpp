@@ -36,9 +36,21 @@ void GamePresenter::grid_button(unsigned short int n) {
             // this should never happen
             break;
         case PLAYER_X:
+            screen->set_button_stylesheet(n,
+                "font-family: Arial;"
+                "color: #E05252;"
+                "font-size: 28px;"
+                "font-weight: bold;"
+            );
             screen->set_button_text(n, "X");
             break;
         case PLAYER_O:
+            screen->set_button_stylesheet(n,
+                "font-family: Arial;"
+                "color: #4A90E2;"
+                "font-size: 28px;"
+                "font-weight: bold;"
+            );
             screen->set_button_text(n, "O");
             break;
         default:
