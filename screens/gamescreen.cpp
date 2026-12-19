@@ -145,6 +145,7 @@ void GameScreen::setupUI()
     main_layout->addStretch(1);
     // Button Grid
     button_grid = new QGridLayout();
+    button_grid->setSpacing(0);
 
     for (int row = 0; row < 3; row++)
     {
@@ -152,6 +153,11 @@ void GameScreen::setupUI()
         {
             auto *button = new SquareButton();
             button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+            QString button_stylesheet = "QPushButton { background-color: white; border: 0; border-top: 1px solid black; border-left: 1px solid black; border-radius: 0;";
+            if (row == 2) button_stylesheet += " border-bottom: 1px solid black;";
+            if (col == 2) button_stylesheet += " border-right: 1px solid black;";
+            button_stylesheet += " } QPushButton:hover { background-color: #F2F2F2; } QPushButton:pressed { background-color: #E6E6E6; }";
+            button->setStyleSheet(button_stylesheet);
             button_grid->addWidget(button, row, col);
             button_grid->setColumnStretch(col, 1);
             buttons_list.push_front(button);

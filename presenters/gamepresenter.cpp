@@ -31,26 +31,29 @@ void GamePresenter::grid_button(unsigned short int n) {
 
     model->make_move(n);
 
+    const int row = 2 - n / 3;
+    const int col = 2 - n % 3;
+    const std::string grid_borders =
+        std::string(" border-top: 1px solid black; border-left: 1px solid black;") +
+        (row == 2 ? " border-bottom: 1px solid black;" : "") +
+        (col == 2 ? " border-right: 1px solid black;" : "");
+
     switch (model->get_square(n)) {
         case PLAYER_NONE:
             // this should never happen
             break;
         case PLAYER_X:
             screen->set_button_stylesheet(n,
-                "font-family: Arial;"
-                "color: #E05252;"
-                "font-size: 28px;"
-                "font-weight: bold;"
-            );
+                "QPushButton { background-color: white; border: 0; border-radius: 0;" + grid_borders + " font-family: Arial; color: #E05252; font-size: 28px; font-weight: bold; }"
+                "QPushButton:hover { background-color: #F2F2F2; }"
+                "QPushButton:pressed { background-color: #E6E6E6; }");
             screen->set_button_text(n, "X");
             break;
         case PLAYER_O:
             screen->set_button_stylesheet(n,
-                "font-family: Arial;"
-                "color: #4A90E2;"
-                "font-size: 28px;"
-                "font-weight: bold;"
-            );
+                "QPushButton { background-color: white; border: 0; border-radius: 0;" + grid_borders + " font-family: Arial; color: #4A90E2; font-size: 28px; font-weight: bold; }"
+                "QPushButton:hover { background-color: #F2F2F2; }"
+                "QPushButton:pressed { background-color: #E6E6E6; }");
             screen->set_button_text(n, "O");
             break;
         default:
@@ -65,6 +68,16 @@ void GamePresenter::new_game_button() {
     model->clear_board();
 
     for (int i = 0; i < 9; i++) {
+        const int row = 2 - i / 3;
+        const int col = 2 - i % 3;
+        const std::string grid_borders =
+            std::string(" border-top: 1px solid black; border-left: 1px solid black;") +
+            (row == 2 ? " border-bottom: 1px solid black;" : "") +
+            (col == 2 ? " border-right: 1px solid black;" : "");
+        screen->set_button_stylesheet(i,
+            "QPushButton { background-color: white; border: 0; border-radius: 0;" + grid_borders + " }"
+            "QPushButton:hover { background-color: #F2F2F2; }"
+            "QPushButton:pressed { background-color: #E6E6E6; }");
         screen->set_button_text(i, "");
     }
 
