@@ -165,6 +165,31 @@ void GameScreen::setupUI()
 
         win_status_label = new QLabel ("");
         new_game_button = new QPushButton("Restart Game");
+        new_game_button->setStyleSheet(R"(
+            QPushButton {
+                background-color: #63C96B;
+                color: black;
+                border: none;
+                border-radius: 18px;
+                padding: 8px 18px;
+                font-family: Arial;
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            QPushButton:hover {
+                background-color: #78D77F;
+            }
+
+            QPushButton:pressed {
+                background-color: #4EB956;
+            }
+
+            QPushButton:disabled {
+                background-color: #E1EEE0;
+                color: #9EAF9C;
+            }
+        )");
 
         bottom_bar->addWidget(win_status_label, 0, Qt::AlignHCenter);
         bottom_bar->addWidget(new_game_button);
