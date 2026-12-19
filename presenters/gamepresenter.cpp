@@ -29,7 +29,14 @@ void GamePresenter::grid_button(unsigned short int n) {
         GamePresenter::new_game_button();
     }
 
-    model->make_move(n);
+    bool move_success = model->make_move(n);
+
+    if (move_success) {
+        audio_player->play_sound(AUDIO_CLICK);
+    } else {
+        audio_player->play_sound(AUDIO_ERROR);
+    }
+
 
     const int row = 2 - n / 3;
     const int col = 2 - n % 3;
@@ -110,6 +117,15 @@ int GamePresenter::set_screen(GameScreen* screen) {
     if (screen == nullptr) return -1;
 
     this->screen = screen;
+
+    return 0;
+}
+
+
+int GamePresenter::set_audio_player(AudioPlayer* audio_player) {
+    if (audio_player == nullptr) return -1;
+
+    this->audio_player = audio_player;
 
     return 0;
 }

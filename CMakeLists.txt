@@ -13,7 +13,7 @@ endif()
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia)
 
 set(CMAKE_AUTOMOC ON)
 
@@ -29,9 +29,12 @@ add_executable(tic-tac-toe
     presenters/gamepresenter.cpp
     presenters/gamepresenter.hpp
 
+    helpers/audioplayer.cpp
+    helpers/audioplayer.hpp
+
     screens/gamescreen.cpp
     screens/gamescreen.hpp
 )
 
-target_link_libraries(tic-tac-toe PRIVATE Qt6::Widgets)
+target_link_libraries(tic-tac-toe PRIVATE Qt6::Widgets Qt6::Multimedia)
 
