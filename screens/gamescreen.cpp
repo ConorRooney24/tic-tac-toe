@@ -62,32 +62,53 @@ void GameScreen::setupUI()
     // Main layout
     auto *layout = new QVBoxLayout(this);
 
+
+
     // Top bar
-    auto *top_bar = new QHBoxLayout();
+    auto *top_bar = new QGridLayout();
 
-    QGridLayout* score_grid = new QGridLayout();
+        auto *left_spacer = new QWidget();
 
-    QLabel* x_score_title_label = new QLabel("X");
-    QLabel* o_score_title_label = new QLabel("O");
-    QLabel* draw_score_title_label = new QLabel("Draw");
+        top_bar->addWidget(left_spacer, 0, 0);
 
-    x_score_label = new QLabel("0");
-    o_score_label = new QLabel("0");
-    draw_score_label = new QLabel("0");
+        // Score Grid
+        QGridLayout* score_grid = new QGridLayout();
+            QLabel* x_score_title_label = new QLabel("X");
+            x_score_title_label->setAlignment(Qt::AlignCenter);
 
-    score_grid->addWidget(x_score_title_label, 0, 0);
-    score_grid->addWidget(draw_score_title_label, 0, 1);
-    score_grid->addWidget(o_score_title_label, 0, 2);
+            QLabel* o_score_title_label = new QLabel("O");
+            o_score_title_label->setAlignment(Qt::AlignCenter);
 
-    score_grid->addWidget(x_score_label, 1, 0);
-    score_grid->addWidget(draw_score_label, 1, 1);
-    score_grid->addWidget(o_score_label, 1, 2);
+            QLabel* draw_score_title_label = new QLabel("Draw");
+            draw_score_title_label->setAlignment(Qt::AlignCenter);
 
-    top_bar->addLayout(score_grid);
+            x_score_label = new QLabel("0");
+            x_score_label->setAlignment(Qt::AlignCenter);
 
-    reset_button = new QPushButton("Reset");
+            o_score_label = new QLabel("0");
+            o_score_label->setAlignment(Qt::AlignCenter);
 
-    top_bar->addWidget(reset_button);
+            draw_score_label = new QLabel("0");
+            draw_score_label->setAlignment(Qt::AlignCenter);
+
+            score_grid->addWidget(x_score_title_label, 0, 0);
+            score_grid->addWidget(draw_score_title_label, 0, 1);
+            score_grid->addWidget(o_score_title_label, 0, 2);
+
+            score_grid->addWidget(x_score_label, 1, 0);
+            score_grid->addWidget(draw_score_label, 1, 1);
+            score_grid->addWidget(o_score_label, 1, 2);
+
+        top_bar->addLayout(score_grid, 0, 1);
+
+        reset_button = new QPushButton("Reset Score");
+
+        top_bar->addWidget(reset_button, 0, 2);
+
+        top_bar->setColumnStretch(0, 1);
+        top_bar->setColumnStretch(1, 3);
+        top_bar->setColumnStretch(2, 1);
+
 
     layout->addLayout(top_bar);
 
@@ -109,11 +130,11 @@ void GameScreen::setupUI()
 
     auto *bottom_bar = new QVBoxLayout();
 
-    win_status_label = new QLabel ("");
-    new_game_button = new QPushButton("Restart Game");
+        win_status_label = new QLabel ("");
+        new_game_button = new QPushButton("Restart Game");
 
-    bottom_bar->addWidget(win_status_label);
-    bottom_bar->addWidget(new_game_button);
+        bottom_bar->addWidget(win_status_label);
+        bottom_bar->addWidget(new_game_button);
 
     layout->addLayout(bottom_bar);
 }
